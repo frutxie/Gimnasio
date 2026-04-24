@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clandestino Gym</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/login_style.css">
+</head>
+
+<body class="login-body home-body">
+    <header>
+        <div class="logo-grupo">
+            <a href="index.html">
+                <img src="imagenes/LOGO_CLANDESTINO.png" alt="Logo Clandestino Gym" class="logo">
+            </a>
+            <h1>CLANDESTINO GYM</h1>
+        </div>
+
+        <nav>
+            <a href="#">Inicio</a>
+            <a href="#clases">Clases</a>
+            <a href="#sucursales">Sucursales</a>
+            <a href="#horario">Horarios</a>
+            <a href="#precios">Precios</a>
+            <a href="login.html" class="btn">Iniciar Sesi&oacute;n</a>
+        </nav>
+    </header>
+
+<section class="hero home-hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-shell">
+        <div class="hero-content">
+            <p>Centro deportivo familiar &middot; fuerza &middot; disciplina &middot; comunidad</p>
+            <h2>Entrena con energ&iacute;a, enfoque y una comunidad que s&iacute; te impulsa</h2>
+            <p>
+                Clandestino Gym es un centro deportivo familiar que busca, por medio del deporte,
+                potencializar la salud de sus clientes.
+            </p>
+
+            <div class="hero-highlights">
+                <span class="hero-pill">Clases variadas</span>
+                <span class="hero-pill">Ambiente familiar</span>
+                <span class="hero-pill">Entrenamiento funcional</span>
+            </div>
+
+            <div class="hero-actions">
+                <a href="#nosotros" class="btn">Conocer el gimnasio</a>
+                <a href="#clases" class="hero-link">Ver clases</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <main class="home-main">
+        <section id="nosotros" class="info-section">
+            <div class="section-title">
+                <h2>Nosotros</h2>
+                <p>
+                    Clandestino Gym se presenta como un centro deportivo familiar que busca potencializar la salud
+                    de sus clientes por medio del deporte.
+                </p>
+            </div>
+
+            <div class="info-grid">
+                <article class="info-card">
+                    <h3>Misi&oacute;n</h3>
+                    <p>Mejorar la vida de nuestros usuarios.</p>
+                </article>
+
+                <article class="info-card">
+                    <h3>Visi&oacute;n</h3>
+                    <p>
+                        Consolidarse como una comunidad fitness referente en la Ciudad de M&eacute;xico, reconocida por transformar
+                        f&iacute;sica y mentalmente a sus usuarios mediante disciplina, entrenamiento constante y una cultura de superaci&oacute;n.
+                    </p>
+                </article>
+
+                <article class="info-card">
+                    <h3>Alcance</h3>
+                    <p>
+                        Ofrecer un ecosistema integral de entrenamiento que combine gimnasio, clases grupales, asesor&iacute;a,
+                        servicios complementarios y herramientas digitales para mejorar el rendimiento f&iacute;sico, la salud y el estilo de vida.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <section id="clases" class="info-section alt-section">
+            <div class="section-title">
+                <h2>Clases y actividades</h2>
+                <p>
+                    Clandestino Gym ofrece una variedad de actividades para que la experiencia dentro del club sea m&aacute;s completa.
+                </p>
+            </div>
+
+            <div class="pill-grid">
+                <span class="pill">&Aacute;rea de Pesas</span>
+                <span class="pill">Yoga</span>
+                <span class="pill">Baile</span>
+                <span class="pill">Box</span>
+                <span class="pill">GAP</span>
+                <span class="pill">Crossfit</span>
+                <span class="pill">Body Combat</span>
+                <span class="pill">Y m&aacute;s</span>
+            </div>
+        </section>
+
+        <section class="info-section" id="horarios-clases">
+            <div class="section-title">
+                <h2>Horarios de clases</h2>
+                <p>Consulta la programaci&oacute;n por sucursal y d&iacute;a.</p>
+            </div>
+
+            <div class="schedule-summary">
+                <div class="summary-card">
+                    <span class="summary-label">Sucursal activa</span>
+                    <strong id="scheduleBranchName">El Templo</strong>
+                </div>
+                <div class="summary-card">
+                    <span class="summary-label">Filtro actual</span>
+                    <strong id="scheduleDayName">Todos los d&iacute;as</strong>
+                </div>
+                <div class="summary-card">
+                    <span class="summary-label">Clases visibles</span>
+                    <strong id="scheduleCount">0</strong>
+                </div>
+            </div>
+
+            <div class="schedule-controls">
+                <div class="schedule-tabs">
+                    <button class="tab-btn active" type="button" data-sucursal="templo">EL TEMPLO</button>
+                    <button class="tab-btn" type="button" data-sucursal="mictlan">MICTL&Aacute;N</button>
+                </div>
+
+                <div class="day-filters">
+                    <button class="day-btn active" type="button" data-dia="todos">Todos</button>
+                    <button class="day-btn" type="button" data-dia="lunes">Lunes</button>
+                    <button class="day-btn" type="button" data-dia="martes">Martes</button>
+                    <button class="day-btn" type="button" data-dia="miercoles">Mi&eacute;rcoles</button>
+                    <button class="day-btn" type="button" data-dia="jueves">Jueves</button>
+                    <button class="day-btn" type="button" data-dia="viernes">Viernes</button>
+                    <button class="day-btn" type="button" data-dia="sabado">S&aacute;bado</button>
+                </div>
+            </div>
+
+            <div id="scheduleList" class="schedule-list" aria-live="polite"></div>
+
+            <div class="poster-grid">
+                <div class="poster-card">
+                    <h3>Poster EL TEMPLO</h3>
+                    <img src="imagenes/templo.png" alt="Horario El Templo">
+                </div>
+
+                <div class="poster-card">
+                    <h3>Poster MICTL&Aacute;N</h3>
+                    <img src="imagenes/mictlan.png" alt="Horario Mictl&aacute;n">
+                </div>
+            </div>
+        </section>
+
+        <section id="sucursales" class="info-section">
+            <div class="section-title">
+                <h2>Sucursales</h2>
+                <p>Actualmente la p&aacute;gina oficial muestra tres ubicaciones principales.</p>
+            </div>
+
+            <div class="branches-grid">
+                <article class="branch-card">
+                    <h3>Clandestino Gym</h3>
+                    <p>C. 4 248-Interior 1, Agr&iacute;cola Pantitl&aacute;n, Iztacalco, 08100 Ciudad de M&eacute;xico, CDMX, M&eacute;xico.</p>
+                    <div class="map-frame">
+                        <iframe
+                            src="https://www.google.com/maps?q=C.%204%20248%20Interior%201%2C%20Agr%C3%ADcola%20Pantitl%C3%A1n%2C%20Iztacalco%2C%20Ciudad%20de%20M%C3%A9xico&output=embed"
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"
+                            title="Mapa Clandestino Gym"></iframe>
+                    </div>
+                    <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=C.%204%20248%20Interior%201%2C%20Agr%C3%ADcola%20Pantitl%C3%A1n%2C%20Iztacalco%2C%20Ciudad%20de%20M%C3%A9xico" target="_blank" rel="noopener noreferrer">Abrir en Google Maps</a>
+                </article>
+
+                <article class="branch-card">
+                    <h3>MICTL&Aacute;N</h3>
+                    <p>Av. Pdte. Plutarco El&iacute;as Calles 65, Granjas M&eacute;xico, Iztacalco, 08400 Ciudad de M&eacute;xico, CDMX, M&eacute;xico.</p>
+                    <div class="map-frame">
+                        <iframe
+                            src="https://www.google.com/maps?q=Av.%20Pdte.%20Plutarco%20El%C3%ADas%20Calles%2065%2C%20Granjas%20M%C3%A9xico%2C%20Iztacalco%2C%20Ciudad%20de%20M%C3%A9xico&output=embed"
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"
+                            title="Mapa Mictl&aacute;n"></iframe>
+                    </div>
+                    <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Av.%20Pdte.%20Plutarco%20El%C3%ADas%20Calles%2065%2C%20Granjas%20M%C3%A9xico%2C%20Iztacalco%2C%20Ciudad%20de%20M%C3%A9xico" target="_blank" rel="noopener noreferrer">Abrir en Google Maps</a>
+                </article>
+
+                <article class="branch-card">
+                    <h3>STOA</h3>
+                    <p>Eje Central L&aacute;zaro C&aacute;rdenas 846, Ni&ntilde;os H&eacute;roes, Benito Ju&aacute;rez, 03440 Ciudad de M&eacute;xico, CDMX.</p>
+                    <div class="map-frame">
+                        <iframe
+                            src="https://www.google.com/maps?q=Eje%20Central%20L%C3%A1zaro%20C%C3%A1rdenas%20846%2C%20Ni%C3%B1os%20H%C3%A9roes%2C%20Benito%20Ju%C3%A1rez%2C%20Ciudad%20de%20M%C3%A9xico&output=embed"
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"
+                            title="Mapa STOA"></iframe>
+                    </div>
+                    <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Eje%20Central%20L%C3%A1zaro%20C%C3%A1rdenas%20846%2C%20Ni%C3%B1os%20H%C3%A9roes%2C%20Benito%20Ju%C3%A1rez%2C%20Ciudad%20de%20M%C3%A9xico" target="_blank" rel="noopener noreferrer">Abrir en Google Maps</a>
+                </article>
+            </div>
+        </section>
+
+        <section id="horario" class="info-section alt-section">
+            <div class="section-title">
+                <h2>Horarios</h2>
+                <p>La p&aacute;gina oficial indica apertura de lunes a domingo.</p>
+            </div>
+
+            <div class="schedule-wrap">
+                <article class="schedule-card">
+                    <h3>Apertura general</h3>
+                    <p><strong>Lunes a Domingo</strong></p>
+                    <p>Disponibilidad continua mostrada en la p&aacute;gina principal del gimnasio.</p>
+                </article>
+
+                <article class="schedule-card">
+                    <h3>Horario de referencia</h3>
+                    <p>Lunes a viernes: 6:00 AM - 11:00 PM</p>
+                    <p>S&aacute;bado: 7:00 AM - 3:00 PM</p>
+                    <p>Domingo: 8:00 AM - 3:00 PM</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="precios" class="info-section">
+            <div class="section-title">
+                <h2>Planes</h2>
+            </div>
+
+            <div class="info-grid">
+                <article class="info-card">
+                    <h3>Plan mensual</h3>
+                    <p><strong>$600</strong></p>
+                    <p>Sucursales MICTL&Aacute;N y Clandestino Gym</p>
+                </article>
+
+                <article class="info-card">
+                    <h3>Plan mensual STOA</h3>
+                    <p><strong>$800</strong></p>
+                    <p>Sucursal STOA</p>
+                </article>
+
+                <article class="info-card">
+                    <h3>Visita al gym</h3>
+                    <p><strong>$100</strong></p>
+                    <p>Acceso por visita</p>
+                </article>
+
+                <article class="info-card">
+                    <h3>Anualidad</h3>
+                    <p><strong>$5,500</strong></p>
+                    <p>Plan anual</p>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 Clandestino Gym - Todos los derechos reservados.</p>
+    </footer>
+
+    <script src="js/home.js"></script>
+</body>
+</html>
