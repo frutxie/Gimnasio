@@ -70,7 +70,7 @@ $tiene_rutina = !empty($rutina) && !empty($ejercicios_guardados);
                 <span class="app-kicker">Rutina Guardada</span>
                 <h2 class="app-title">Tu plan de entrenamiento est&aacute; listo</h2>
                 <p class="app-subtitle">
-                    Consulta el orden de tus d&iacute;as, mant&eacute;n tu enfoque y cambia la rutina cuando quieras construir una nueva.
+                    Consulta el orden de tus d&iacute;as, mant&eacute;n tu enfoque y cambia la rutina cuando quieras.
                 </p>
                 <div class="app-actions">
                     <a href="reset_rutina.php" class="app-link app-link-danger" onclick="return confirm('¿Seguro que quieres eliminar tu rutina y crear una nueva?')">Cambiar rutina</a>

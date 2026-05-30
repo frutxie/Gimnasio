@@ -241,6 +241,7 @@
             color: #f0ca34;
         }
 
+
         form {
             display: flex;
             flex-direction: column;
@@ -267,6 +268,56 @@
         input:focus {
             border-color: #22c55e;
         }
+
+        .password-field {
+            position: relative;
+            width: 100%;
+            display: block;
+        }
+        .password-field input {
+            width: 100%;
+            padding-right: 40px;
+            box-sizing: border-box;
+            margin: 0;
+        }
+
+        button.password-toggle {
+            position: absolute;
+            top: 50%;
+            right: 10px;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            padding: 0;
+            margin: 0;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 20px;
+            height: 20px;
+            z-index: 3;
+        }
+
+        button.password-toggle:hover,
+        button.password-toggle.is-visible {
+            background: rgba(240, 202, 52, 0.08) !important;
+        }
+
+        button.password-toggle:focus-visible {
+            outline: 2px solid rgba(77, 194, 216, 0.7);
+            outline-offset: 2px;
+        }
+
+        .password-toggle-icon {
+            width: 16px;
+            height: 16px;
+            object-fit: contain;
+            display: block;
+            pointer-events: none;
+        }
+
+
 
         button[type="submit"] {
             background: #4dc2d8;
@@ -365,23 +416,7 @@
             z-index: 2; /* Asegúrate de que esté debajo del contenido pero sobre el fondo */
         }
 
-   /* ---     .hero-content {
-            width: 100%;
-            padding: 44px;
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            border-radius: 28px;
-            background:
-                linear-gradient(145deg, rgba(8, 15, 31, 0.86), rgba(8, 15, 31, 0.62)),
-                rgba(0, 0, 0, 0.4);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.34);
-            text-align: left;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-        } 
---- */
+
         .hero-content {
             max-width: 800px;    /* Evita que el texto se estire demasiado a los lados */
             text-align: center;  /* Centra el texto y los botones por dentro */
@@ -788,6 +823,10 @@
         /* --- APP PAGES --- */
         .app-body::before {
             background: linear-gradient(180deg, rgba(2, 6, 23, 0.72), rgba(25, 10, 10, 0.4));
+        }
+
+        .admin-theme header h1 {
+            color: #4dc2d8;
         }
 
         .app-shell,
@@ -1256,6 +1295,51 @@
             flex-direction: column;
             gap: 6px;
         }
+
+        .admin-chart {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+            gap: 16px;
+            align-items: end;
+            min-height: 260px;
+            margin-top: 24px;
+            padding: 18px;
+            border-radius: 18px;
+            background: rgba(2, 6, 23, 0.45);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .admin-chart-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            min-height: 220px;
+        }
+
+        .admin-chart-value {
+            color: #b8f2fb;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .admin-chart-bar-wrap {
+            width: 100%;
+            height: 170px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding: 10px 0 0;
+        }
+
+        .admin-chart-bar {
+            width: min(52px, 100%);
+            min-height: 12px;
+            border-radius: 16px 16px 6px 6px;
+            background: linear-gradient(180deg, #4dc2d8 0%, #1d7f93 100%);
+            box-shadow: 0 10px 18px rgba(77, 194, 216, 0.22);
+        }
+
 
         @keyframes fadeout {
             to {

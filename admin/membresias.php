@@ -101,7 +101,7 @@ function badgeEstado($estado, $diasRestantes) {
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../css/login_style.css">
 </head>
-<body class="login-body app-body" style="background: url('../imagenes/FONDO_BODY.png') no-repeat center center fixed; background-size: cover;">
+<body class="login-body app-body admin-theme" style="background: url('../imagenes/FONDO_BODY.png') no-repeat center center fixed; background-size: cover;">
     <header>
         <div class="logo-grupo">
             <a href="../index.html">
@@ -111,29 +111,28 @@ function badgeEstado($estado, $diasRestantes) {
         </div>
 
         <nav>
-            <a href="dashboard_admin.php">Admin</a>
+            <a href="dashboard_admin.php">Administración</a>
             <a href="usuarios.php">Usuarios</a>
             <a href="membresias.php">Membresias</a>
             <a href="../logout.php" class="btn">Salir</a>
         </nav>
     </header>
 
-    <main class="app-main">
-        <section class="app-section app-hero">
-            <span class="app-kicker">Control de Membresias</span>
-            <h2 class="app-title">Pagos, vigencias y renovaciones</h2>
-            <p class="app-subtitle">
-                Consulta el estado de cada cliente, filtra por busqueda rapida y registra renovaciones sin salir del panel.
-            </p>
-            <div class="app-actions">
-                <a href="dashboard_admin.php" class="app-link">Panel admin</a>
-                <a href="usuarios.php" class="app-link">Gestion de usuarios</a>
+    <main class="app-main" style="text-align: center;">
+            <span class="app-kicker">Control de Membresías</span>
+            <h2 class="app-title">Pagos, vigencías y renovaciones</h2>
+            <div class="is-active" style="text-align: center;">
+                <a href="dashboard_admin.php" class="app-link" style="display: inline-block; margin: 0 auto; background-color: #4dc2d8; color: #000;">Panel administrador</a>
+                <a href="membresias.php" class="app-link" style="display: inline-block; margin: 0 auto; background-color: #4dc2d8; color: #000;">Membresías</a>
+                <a href="usuarios.php" class="app-link" style="display: inline-block; margin: 0 auto; background-color: #4dc2d8; color: #000;">Usuarios</a>
+
+                <br></br>
             </div>
-        </section>
+
 
         <?php if (isset($_GET["ok"]) && $_GET["ok"] === "renovada"): ?>
             <section class="app-section">
-                <div class="app-note-success">La membresia se actualizo correctamente.</div>
+                <div class="app-note-success">La membresía se actualizó correctamente.</div>
             </section>
         <?php endif; ?>
 
@@ -170,7 +169,7 @@ function badgeEstado($estado, $diasRestantes) {
         <section class="app-section">
             <article class="app-panel">
                 <h2>Buscar cliente</h2>
-                <p class="app-muted">Encuentra mas rapido por nombre, correo o ID de usuario.</p>
+
                 <form method="GET" class="admin-search-form">
                     <div class="app-field">
                         <label>Busqueda</label>

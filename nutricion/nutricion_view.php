@@ -15,23 +15,42 @@ $tiene_plan = !empty($plan);
 function textoObjetivo($objetivo) {
     $mapa = [
         "definir" => "Definir / Bajar grasa",
+        "perder_peso" => "Definir / Bajar grasa",
         "mantener" => "Mantener peso",
         "volumen" => "Volumen / Ganar musculo",
+        "aumentar_musculo" => "Volumen / Ganar musculo",
     ];
 
     return $mapa[$objetivo] ?? ucfirst((string) $objetivo);
 }
 
 function consejoObjetivo($objetivo) {
-    if ($objetivo === "definir") {
+    if ($objetivo === "definir" || $objetivo === "perder_peso") {
         return "Manten deficit calorico, entrena fuerte y agrega cardio de forma constante.";
     }
 
-    if ($objetivo === "volumen") {
+    if ($objetivo === "volumen" || $objetivo === "aumentar_musculo") {
         return "Mantente en superavit limpio y prioriza proteina suficiente y progresion en tus cargas.";
     }
 
     return "Sostiene un equilibrio entre entrenamiento, descanso y alimentacion para conservar resultados.";
+}
+
+function calcularImc($peso, $estaturaCm) {
+    $peso = (float) $peso;
+    $estaturaCm = (float) $estaturaCm;
+
+    if ($peso <= 0 || $estaturaCm <= 0) {
+        return null;
+    }
+
+    $estaturaM = $estaturaCm / 100;
+
+    if ($estaturaM <= 0) {
+        return null;
+    }
+
+    return round($peso / ($estaturaM * $estaturaM), 1);
 }
 ?>
 <!DOCTYPE html>
@@ -62,10 +81,10 @@ function consejoObjetivo($objetivo) {
     <main class="app-main">
         <?php if ($tiene_plan): ?>
             <section class="app-section app-hero">
-                <span class="app-kicker">Nutricion Guardada</span>
+                <span class="app-kicker">Nutrición Guardada</span>
                 <h2 class="app-title">Tu plan nutricional ya est&aacute; activo</h2>
                 <p class="app-subtitle">
-                    Consulta tus macros actuales, mant&eacute;n claridad sobre tu objetivo y actualiza tu plan cuando lo necesites.
+                    Consulta tus macros actuales y actualiza tu plan cuando lo necesites.
                 </p>
                 <div class="app-actions">
                     <a href="reset_nutricion.php" class="app-link app-link-danger" onclick="return confirm('Seguro que quieres eliminar tu plan nutricional para crear uno nuevo?')">Cambiar plan</a>
@@ -85,6 +104,8 @@ function consejoObjetivo($objetivo) {
                 </section>
             <?php endif; ?>
 
+            <?php $imcPlan = calcularImc($plan["peso"] ?? 0, $plan["estatura"] ?? 0); ?>
+
             <section class="app-section">
                 <div class="app-info-strip">
                     <div class="app-stat">
@@ -92,11 +113,11 @@ function consejoObjetivo($objetivo) {
                         <span class="app-value"><?php echo htmlspecialchars(textoObjetivo($plan["objetivo"])); ?></span>
                     </div>
                     <div class="app-stat">
-                        <span class="app-label">Calorias</span>
+                        <span class="app-label">Calorías</span>
                         <span class="app-value"><?php echo (int) $plan["calorias"]; ?> kcal</span>
                     </div>
                     <div class="app-stat">
-                        <span class="app-label">Proteina</span>
+                        <span class="app-label">Proteína</span>
                         <span class="app-value"><?php echo (int) $plan["proteinas"]; ?> g</span>
                     </div>
                     <div class="app-stat">
@@ -107,6 +128,12 @@ function consejoObjetivo($objetivo) {
                         <span class="app-label">Grasas</span>
                         <span class="app-value"><?php echo (int) $plan["grasas"]; ?> g</span>
                     </div>
+                    <?php if ($imcPlan !== null): ?>
+                        <div class="app-stat">
+                            <span class="app-label">IMC</span>
+                            <span class="app-value"><?php echo htmlspecialchars((string) $imcPlan); ?></span>
+                        </div>
+                    <?php endif; ?>
                 </div>
             </section>
 
@@ -114,11 +141,14 @@ function consejoObjetivo($objetivo) {
                 <div class="app-grid">
                     <article class="app-card">
                         <h3>Resumen del plan</h3>
-                        <p>Calorias diarias: <strong><?php echo (int) $plan["calorias"]; ?> kcal</strong></p>
+                        <p>Calorías diarias: <strong><?php echo (int) $plan["calorias"]; ?> kcal</strong></p>
                         <p>Objetivo: <strong><?php echo htmlspecialchars(textoObjetivo($plan["objetivo"])); ?></strong></p>
-                        <p>Proteina: <strong><?php echo (int) $plan["proteinas"]; ?> g</strong></p>
+                        <p>Proteína: <strong><?php echo (int) $plan["proteinas"]; ?> g</strong></p>
                         <p>Carbohidratos: <strong><?php echo (int) $plan["carbohidratos"]; ?> g</strong></p>
                         <p>Grasas: <strong><?php echo (int) $plan["grasas"]; ?> g</strong></p>
+                        <?php if ($imcPlan !== null): ?>
+                            <p>IMC: <strong><?php echo htmlspecialchars((string) $imcPlan); ?></strong></p>
+                        <?php endif; ?>
                     </article>
 
                     <article class="app-card">
@@ -153,15 +183,15 @@ function consejoObjetivo($objetivo) {
                         <div class="app-form">
                             <div class="app-field">
                                 <label for="peso">Peso (kg)</label>
-                                <input type="number" id="peso" placeholder="Ej. 75" min="30" max="250">
+                                <input type="number" id="peso" placeholder="Ej. 75" min="30" max="250" step="0.1" inputmode="decimal" oninput="limitarDigitos(this, 3)">
                             </div>
                             <div class="app-field">
                                 <label for="altura">Altura (cm)</label>
-                                <input type="number" id="altura" placeholder="Ej. 175" min="100" max="250">
+                                <input type="number" id="altura" placeholder="Ej. 175" min="100" max="220" oninput="limitarDigitos(this, 3, 220)">
                             </div>
                             <div class="app-field">
                                 <label for="edad">Edad</label>
-                                <input type="number" id="edad" placeholder="Ej. 25" min="10" max="100">
+                                <input type="number" id="edad" placeholder="Ej. 25" min="10" max="99" oninput="limitarDigitos(this, 2)">
                             </div>
                             <div class="app-field">
                                 <label for="genero">Genero</label>
@@ -175,16 +205,16 @@ function consejoObjetivo($objetivo) {
                                 <label for="objetivo">Objetivo</label>
                                 <select id="objetivo">
                                     <option value="">Selecciona</option>
-                                    <option value="definir">Definir / Bajar grasa</option>
+                                    <option value="perder_peso">Definir / Bajar grasa</option>
                                     <option value="mantener">Mantener peso</option>
-                                    <option value="volumen">Volumen / Ganar musculo</option>
+                                    <option value="aumentar_musculo">Volumen / Ganar musculo</option>
                                 </select>
                             </div>
 
                             <div class="app-button-row">
                                 <button class="btn" type="button" onclick="calcularPlan()">Calcular macros</button>
                                 <button class="btn app-btn-accent" type="button" onclick="generarPlanIA()">Generar plan de comidas</button>
-                                <button class="btn app-btn-alt" type="button" onclick="calcular()">Solo TMB</button>
+
                             </div>
                         </div>
                     </div>
@@ -212,6 +242,9 @@ function consejoObjetivo($objetivo) {
                                 <input type="hidden" name="carbohidratos" id="h-carbohidratos">
                                 <input type="hidden" name="grasas" id="h-grasas">
                                 <input type="hidden" name="objetivo" id="h-objetivo">
+                                <input type="hidden" name="peso" id="h-peso">
+                                <input type="hidden" name="estatura" id="h-estatura">
+                                <input type="hidden" name="edad" id="h-edad">
                                 <button type="submit" class="btn">Guardar en mi perfil</button>
                             </form>
                         </div>
@@ -220,6 +253,44 @@ function consejoObjetivo($objetivo) {
             </section>
 
             <script>
+                function limitarDigitos(input, maxDigitos, maxValor) {
+                    if (!input) {
+                        return;
+                    }
+
+                    var valor = String(input.value);
+                    var partes = valor.split(".");
+                    var enteros = partes[0].replace(/\D/g, "").slice(0, maxDigitos);
+
+                    if (partes.length > 1 && input.step && input.step !== "1") {
+                        var decimal = enteros + "." + partes[1];
+                        var decimalNumero = parseFloat(decimal);
+
+                        if (!isNaN(maxValor) && !isNaN(decimalNumero) && decimalNumero > maxValor) {
+                            input.value = String(maxValor);
+                            return;
+                        }
+
+                        input.value = decimal;
+                        return;
+                    }
+
+                    if (!isNaN(maxValor) && enteros !== "") {
+                        var numero = parseInt(enteros, 10);
+
+                        if (!isNaN(numero) && numero > maxValor) {
+                            input.value = String(maxValor);
+                            return;
+                        }
+                    }
+
+                    if (partes.length > 1 && input.step && input.step !== "1") {
+                        return;
+                    }
+
+                    input.value = enteros;
+                }
+
                 function getDatos() {
                     return {
                         peso: parseFloat(document.getElementById("peso")?.value),
@@ -229,10 +300,38 @@ function consejoObjetivo($objetivo) {
                         objetivo: document.getElementById("objetivo")?.value
                     };
                 }
+                function validarPeso(peso) {
+
+                    if (isNaN(peso)) {
+                        alert("Ingresa un peso valido");
+                        return false;
+                    }
+
+                    if (peso <= 0 || peso > 250) {
+                        alert("El peso debe estar entre 1 y 250 kg");
+                        return false;
+                    }
+
+                    return true;
+                }
 
                 function calcularTMB(d) {
                     if (d.genero === "hombre") return 10 * d.peso + 6.25 * d.altura - 5 * d.edad + 5;
                     return 10 * d.peso + 6.25 * d.altura - 5 * d.edad - 161;
+                }
+
+                function calcularIMC(d) {
+                    if (!d || !d.peso || !d.altura) {
+                        return null;
+                    }
+
+                    const alturaM = d.altura / 100;
+
+                    if (!alturaM) {
+                        return null;
+                    }
+
+                    return (d.peso / (alturaM * alturaM)).toFixed(1);
                 }
 
                 function renderMacroCard(label, value, highlight = false) {
@@ -246,7 +345,7 @@ function consejoObjetivo($objetivo) {
 
                 function calcular() {
                     const d = getDatos();
-                    if (!d.peso || !d.altura || !d.edad || !d.genero) {
+                    if (!validarPeso(d.peso) || !d.altura || !d.edad || !d.genero) {
                         alert("Completa todos los datos");
                         return;
                     }
@@ -254,31 +353,33 @@ function consejoObjetivo($objetivo) {
                     const tmb = Math.round(calcularTMB(d));
                     document.getElementById("resultado").style.display = "block";
                     document.getElementById("macro-grid").innerHTML = renderMacroCard("TMB (Calorias base)", `${tmb} kcal`, true);
-                    document.getElementById("consejo-box").textContent = "Esta es tu tasa metabolica basal: las calorias que tu cuerpo necesita en reposo.";
+                    document.getElementById("consejo-box").textContent = "Esta es tu tasa metabolica basal: las calorías que tu cuerpo necesita en reposo.";
                 }
 
                 function calcularPlan() {
                     const d = getDatos();
-                    if (!d.peso || !d.altura || !d.edad || !d.genero || !d.objetivo) {
+                    if (!validarPeso(d.peso) || !d.altura || !d.edad || !d.genero || !d.objetivo) {
                         alert("Completa todos los datos");
                         return;
                     }
 
                     let calorias = calcularTMB(d) * 1.55;
-                    if (d.objetivo === "definir") calorias -= 400;
-                    else if (d.objetivo === "volumen") calorias += 400;
+                    if (d.objetivo === "perder_peso") calorias -= 400;
+                    else if (d.objetivo === "aumentar_musculo") calorias += 400;
 
                     const proteina = Math.round(d.peso * 2);
                     const grasa = Math.round(d.peso * 1);
                     const carbs = Math.round((calorias - (proteina * 4 + grasa * 9)) / 4);
                     calorias = Math.round(calorias);
+                    const imc = calcularIMC(d);
 
                     document.getElementById("resultado").style.display = "block";
                     document.getElementById("macro-grid").innerHTML = [
                         renderMacroCard("Calorias", `${calorias} kcal`, true),
                         renderMacroCard("Proteina", `${proteina} g`),
                         renderMacroCard("Carbohidratos", `${carbs} g`),
-                        renderMacroCard("Grasas", `${grasa} g`)
+                        renderMacroCard("Grasas", `${grasa} g`),
+                        renderMacroCard("IMC", imc ?? "N/D")
                     ].join("");
 
                     document.getElementById("consejo-box").textContent = generarConsejo(d.objetivo);
@@ -287,31 +388,36 @@ function consejoObjetivo($objetivo) {
                     document.getElementById("h-carbohidratos").value = carbs;
                     document.getElementById("h-grasas").value = grasa;
                     document.getElementById("h-objetivo").value = d.objetivo;
+                    document.getElementById("h-peso").value = d.peso;
+                    document.getElementById("h-estatura").value = d.altura;
+                    document.getElementById("h-edad").value = d.edad;
                     document.getElementById("save-section").style.display = "block";
                 }
 
                 function generarPlanIA() {
                     const d = getDatos();
-                    if (!d.peso || !d.altura || !d.edad || !d.genero || !d.objetivo) {
+                    if (!validarPeso(d.peso) || !d.altura || !d.edad || !d.genero || !d.objetivo) {
                         alert("Completa todos los datos");
                         return;
                     }
 
                     let calorias = calcularTMB(d) * 1.55;
-                    if (d.objetivo === "definir") calorias -= 400;
-                    else if (d.objetivo === "volumen") calorias += 400;
+                    if (d.objetivo === "perder_peso") calorias -= 400;
+                    else if (d.objetivo === "aumentar_musculo") calorias += 400;
 
                     const proteina = Math.round(d.peso * 2);
                     const grasa = Math.round(d.peso * 1);
                     const carbs = Math.round((calorias - (proteina * 4 + grasa * 9)) / 4);
                     calorias = Math.round(calorias);
+                    const imc = calcularIMC(d);
 
                     document.getElementById("planIA").style.display = "block";
                     document.getElementById("plan-macros-mini").innerHTML = [
                         renderMacroCard("Kcal", calorias, true),
                         renderMacroCard("Proteina", `${proteina} g`),
                         renderMacroCard("Carbohidratos", `${carbs} g`),
-                        renderMacroCard("Grasa", `${grasa} g`)
+                        renderMacroCard("Grasa", `${grasa} g`),
+                        renderMacroCard("IMC", imc ?? "N/D")
                     ].join("");
 
                     document.getElementById("plan-comidas").innerHTML = generarComidas(d.objetivo);
@@ -320,12 +426,15 @@ function consejoObjetivo($objetivo) {
                     document.getElementById("h-carbohidratos").value = carbs;
                     document.getElementById("h-grasas").value = grasa;
                     document.getElementById("h-objetivo").value = d.objetivo;
+                    document.getElementById("h-peso").value = d.peso;
+                    document.getElementById("h-estatura").value = d.altura;
+                    document.getElementById("h-edad").value = d.edad;
                     document.getElementById("save-section").style.display = "block";
                 }
 
                 function generarConsejo(objetivo) {
-                    if (objetivo === "definir") return "Manten deficit calorico, entrena pesado y agrega cardio.";
-                    if (objetivo === "volumen") return "Superavit calorico limpio, enfocate en fuerza y progresion.";
+                    if (objetivo === "perder_peso") return "Manten deficit calorico, entrena pesado y agrega cardio.";
+                    if (objetivo === "aumentar_musculo") return "Superavit calorico limpio, enfocate en fuerza y progresion.";
                     return "Manten equilibrio entre dieta y entrenamiento constante.";
                 }
 
@@ -341,8 +450,8 @@ function consejoObjetivo($objetivo) {
                     const cena = `${r(opciones.proteinas)} + verduras`;
                     let extra = "";
 
-                    if (objetivo === "volumen") extra = `<div class="app-card"><h3>Snack sugerido</h3><p>Batido de proteina + avena.</p></div>`;
-                    else if (objetivo === "definir") extra = `<div class="app-card"><h3>Tip</h3><p>Agrega cardio y controla mejor las porciones.</p></div>`;
+                    if (objetivo === "aumentar_musculo") extra = `<div class="app-card"><h3>Snack sugerido</h3><p>Batido de proteina + avena.</p></div>`;
+                    else if (objetivo === "perder_peso") extra = `<div class="app-card"><h3>Tip</h3><p>Agrega cardio y controla mejor las porciones.</p></div>`;
 
                     return `
                         <div class="app-card"><h3>Desayuno</h3><p>${desayuno}</p></div>

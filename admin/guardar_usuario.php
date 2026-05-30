@@ -28,7 +28,8 @@ if (
     $apellido_paterno === "" ||
     $apellido_materno === "" ||
     !filter_var($correo, FILTER_VALIDATE_EMAIL) ||
-    strlen($password) < 8 ||
+    $password === "" ||
+    strlen($password) > 8 ||
     !in_array($rol, $rolesValidos, true) ||
     !in_array($estado, $estadosValidos, true)
 ) {
@@ -63,7 +64,7 @@ if ($check->get_result()->fetch_assoc()) {
 
 $passwordHash = password_hash($password, PASSWORD_DEFAULT);
 
-$sql = "INSERT INTO usuarios (nombre, apellido_paterno, apellido_materno, correo, contraseña, rol, id_plan, estado)
+$sql = "INSERT INTO usuarios (nombre, apellido_paterno, apellido_materno, correo, contrasena, rol, id_plan, estado)
 VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
 
 $stmt = $conn->prepare($sql);

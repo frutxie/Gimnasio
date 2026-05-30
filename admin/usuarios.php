@@ -24,7 +24,7 @@ while ($row = $planesResult->fetch_assoc()) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Usuarios | Clandestino Gym</title>
+    <title>Usuarios</title>
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../css/login_style.css">
     <script>
@@ -36,7 +36,7 @@ while ($row = $planesResult->fetch_assoc()) {
         }
     </script>
 </head>
-<body class="login-body app-body" style="background: url('../imagenes/FONDO_BODY.png') no-repeat center center fixed; background-size: cover;">
+<body class="login-body app-body admin-theme" style="background: url('../imagenes/FONDO_BODY.png') no-repeat center center fixed; background-size: cover;">
     <header>
         <div class="logo-grupo">
             <a href="../index.html">
@@ -46,31 +46,29 @@ while ($row = $planesResult->fetch_assoc()) {
         </div>
 
         <nav>
-            <a href="dashboard_admin.php">Admin</a>
-            <a href="usuarios.php">Usuarios</a>
+            <a href="dashboard_admin.php">Administración</a>
             <a href="membresias.php">Membresias</a>
             <a href="../logout.php" class="btn">Salir</a>
         </nav>
     </header>
 
-    <main class="app-main">
-        <section class="app-section app-hero">
-            <span class="app-kicker">Gestion de Usuarios</span>
+    <main class="app-main" style="text-align: center;">
+            <span class="app-kicker">Gestión de Usuarios</span>
             <h2 class="app-title">Administra personal y clientes</h2>
-            <p class="app-subtitle">
-                Crea administradores, registra clientes y mant&eacute;n control claro del plan y estado de cada cuenta.
-            </p>
-            <div class="app-actions">
-                <a href="dashboard_admin.php" class="app-link">Panel admin</a>
-                <a href="membresias.php" class="app-link">Membresias</a>
-            </div>
-        </section>
+            <div class="is-active" style="text-align: center;">
+                <a href="dashboard_admin.php" class="app-link" style="display: inline-block; margin: 0 auto; background-color: #4dc2d8; color: #000;">Panel administrador</a>
+                <a href="usuarios.php" class="app-link" style="display: inline-block; margin: 0 auto; background-color: #4dc2d8; color: #000;">Usuarios</a>
+                <a href="membresias.php" class="app-link" style="display: inline-block; margin: 0 auto; background-color: #4dc2d8; color: #000;">Membresías</a>
 
-        <section class="app-section">
-            <div class="admin-tabs">
-                <button type="button" data-tab="admins" class="is-active" onclick="mostrar('admins')">Personal</button>
-                <button type="button" data-tab="clientes" onclick="mostrar('clientes')">Clientes</button>
+                <br></br>
             </div>
+
+
+            <section class="app-section">
+                <div class="admin-tabs" style="justify-content: center;">
+                    <button type="button" data-tab="admins" class="is-active" onclick="mostrar('admins')">Personal</button>
+                    <button type="button" data-tab="clientes" onclick="mostrar('clientes')">Clientes</button>
+                </div>
 
             <section id="admins" class="admin-tab active">
                 <div class="app-stack">
@@ -97,8 +95,18 @@ while ($row = $planesResult->fetch_assoc()) {
                                 <input type="email" name="correo" required>
                             </div>
                             <div class="app-field">
-                                <label>Contrasena</label>
-                                <input type="password" name="password" minlength="8" required>
+                                <label>Contraseña</label>
+                                <div class="password-field" style="position: relative; width: 100%;">
+                                    <input type="password" name="password" maxlength="8" required>
+                                <button type="button" class="password-toggle" data-toggle-password 
+                                            aria-label="Mostrar contrasena" aria-pressed="false"
+                                            style="position:absolute; top:50%; right:10px; transform:translateY(-50%); background:none; border:none; padding:0; margin:0; cursor:pointer; width:20px; height:20px; z-index:3;">
+                                            <img src="../imagenes/ojo_cerrado.png" alt="" class="password-toggle-icon" 
+                                                data-icon-closed="../imagenes/ojo_cerrado.png" 
+                                                data-icon-open="../imagenes/ojo_abierto.png"
+                                                style="width:16px; height:16px; object-fit:contain; display:block; pointer-events:none;">
+                                    </button>
+                                </div>
                             </div>
                             <div>
                                 <button type="submit" class="btn">Crear admin</button>
@@ -113,7 +121,7 @@ while ($row = $planesResult->fetch_assoc()) {
                                 <tr>
                                     <th>Nombre completo</th>
                                     <th>Correo</th>
-                                    <th>Accion</th>
+                                    <th>Acción</th>
                                 </tr>
                                 <?php while ($row = $admins->fetch_assoc()): ?>
                                     <tr>
@@ -159,25 +167,20 @@ while ($row = $planesResult->fetch_assoc()) {
                                 <input type="email" name="correo" required>
                             </div>
                             <div class="app-field">
-                                <label>Contrasena</label>
-                                <input type="password" name="password" minlength="8" required>
+                                <label>Contraseña</label>
+                                <div class="password-field" style="position: relative; width: 100%;">
+                                    <input type="password" name="password" maxlength="8" required>
+                                <button type="button" class="password-toggle" data-toggle-password 
+                                            aria-label="Mostrar contrasena" aria-pressed="false"
+                                            style="position:absolute; top:50%; right:10px; transform:translateY(-50%); background:none; border:none; padding:0; margin:0; cursor:pointer; width:20px; height:20px; z-index:3;">
+                                            <img src="../imagenes/ojo_cerrado.png" alt="" class="password-toggle-icon" 
+                                                data-icon-closed="../imagenes/ojo_cerrado.png" 
+                                                data-icon-open="../imagenes/ojo_abierto.png"
+                                                style="width:16px; height:16px; object-fit:contain; display:block; pointer-events:none;">
+                                    </button>
+                                </div>
                             </div>
-                            <div class="app-field">
-                                <label>Plan</label>
-                                <select name="id_plan">
-                                    <option value="">Seleccionar plan</option>
-                                    <?php foreach ($planes as $p): ?>
-                                        <option value="<?php echo (int) $p["id_plan"]; ?>"><?php echo htmlspecialchars($p["nombre"]); ?></option>
-                                    <?php endforeach; ?>
-                                </select>
-                            </div>
-                            <div class="app-field">
-                                <label>Estado</label>
-                                <select name="estado">
-                                    <option value="activo">Activo</option>
-                                    <option value="inactivo">Inactivo</option>
-                                </select>
-                            </div>
+
                             <div>
                                 <button type="submit" class="btn">Crear cliente</button>
                             </div>
@@ -193,7 +196,7 @@ while ($row = $planesResult->fetch_assoc()) {
                                     <th>Correo</th>
                                     <th>Plan</th>
                                     <th>Estado</th>
-                                    <th>Accion</th>
+                                    <th>Acción</th>
                                 </tr>
                                 <?php while ($row = $clientes->fetch_assoc()): ?>
                                     <tr>
@@ -228,6 +231,36 @@ while ($row = $planesResult->fetch_assoc()) {
 
     <script>
         mostrar('admins');
+
+        document.querySelectorAll('.password-field input').forEach(function (input) {
+            input.addEventListener('input', function () {
+                if (input.value.length > 8) {
+                    input.value = input.value.slice(0, 8);
+                }
+            });
+        });
+
+        document.querySelectorAll('[data-toggle-password]').forEach(function (button) {
+            button.addEventListener('click', function () {
+                var wrapper = button.closest('.password-field');
+                var input = wrapper ? wrapper.querySelector('input') : null;
+                var icon = button.querySelector('.password-toggle-icon');
+
+                if (!input) {
+                    return;
+                }
+
+                var isPassword = input.type === 'password';
+                input.type = isPassword ? 'text' : 'password';
+                button.setAttribute('aria-label', isPassword ? 'Ocultar contrasena' : 'Mostrar contrasena');
+                button.setAttribute('aria-pressed', isPassword ? 'true' : 'false');
+                button.classList.toggle('is-visible', isPassword);
+
+                if (icon) {
+                    icon.src = isPassword ? icon.dataset.iconOpen : icon.dataset.iconClosed;
+                }
+            });
+        });
     </script>
 </body>
 </html>

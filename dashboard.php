@@ -18,6 +18,27 @@ $stmtNutricion = $conn->prepare("SELECT * FROM planes_nutricionales WHERE id_usu
 $stmtNutricion->bind_param("i", $id_usuario);
 $stmtNutricion->execute();
 $nutricion = $stmtNutricion->get_result()->fetch_assoc();
+
+if ($nutricion) {
+    $perfil = [
+        "peso" => $nutricion["peso"] ?? null,
+        "estatura" => $nutricion["estatura"] ?? null,
+        "edad" => $nutricion["edad"] ?? null,
+    ];
+}
+
+function textoObjetivoNutricion($objetivo)
+{
+    $mapa = [
+        "perder_peso" => "Definir / Bajar grasa",
+        "mantener" => "Mantener peso",
+        "aumentar_musculo" => "Volumen / Ganar musculo",
+        "definir" => "Definir / Bajar grasa",
+        "volumen" => "Volumen / Ganar musculo",
+    ];
+
+    return $mapa[$objetivo] ?? ucfirst((string) $objetivo);
+}
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -61,13 +82,12 @@ $nutricion = $stmtNutricion->get_result()->fetch_assoc();
             <span class="app-kicker">Panel Principal</span>
             <h2 class="app-title">Tu progreso empieza aqu&iacute;</h2>
             <p class="app-subtitle">
-                Revisa tu resumen, entra a tu rutina personalizada, consulta tu plan nutricional
-                y mant&eacute;n todo tu avance centralizado en un solo lugar.
+                Revisa tu resumen, entra a tu rutina personalizada, consulta tu plan nutricional.
             </p>
 
             <div class="app-actions">
                 <a href="rutina/rutina_view.php" class="btn">Ver rutina</a>
-                <a href="nutricion/nutricion_view.php" class="app-link">Ver nutrici&oacute;n</a>
+                <a href="nutricion/nutricion_view.php" class="app-link">Ver nutrición</a>
             </div>
         </section>
 
@@ -90,6 +110,18 @@ $nutricion = $stmtNutricion->get_result()->fetch_assoc();
 
         <section class="app-section">
             <div class="app-grid-3">
+                                <article class="app-card">
+                    <span class="app-pill">Perfil</span>
+                    <h3>Datos actuales</h3>
+                    <?php if ($perfil && $perfil["peso"] !== null && $perfil["estatura"] !== null && $perfil["edad"] !== null): ?>
+                        <p>Edad: <strong><?php echo (int) $perfil["edad"]; ?> años</strong></p>
+                        <p>Peso: <strong><?php echo htmlspecialchars((string) $perfil["peso"]); ?> kg</strong></p>
+                        <p>Estatura: <strong><?php echo htmlspecialchars((string) $perfil["estatura"]); ?> cm</strong></p>
+                    <?php else: ?>
+                        <p class="app-muted">A&uacute;n no hay datos de perfil disponibles para mostrar.</p>
+                    <?php endif; ?>
+                </article>
+
                 <article class="app-card">
                     <span class="app-pill">Rutina</span>
                     <h3>Resumen de entrenamiento</h3>
@@ -109,7 +141,7 @@ $nutricion = $stmtNutricion->get_result()->fetch_assoc();
                     <span class="app-pill">Nutrici&oacute;n</span>
                     <h3>Resumen nutricional</h3>
                     <?php if ($nutricion): ?>
-                        <p>Objetivo: <strong><?php echo htmlspecialchars($nutricion["objetivo"]); ?></strong></p>
+                        <p>Objetivo: <strong><?php echo htmlspecialchars(textoObjetivoNutricion($nutricion["objetivo"])); ?></strong></p>
                         <p>Calor&iacute;as: <strong><?php echo (int) $nutricion["calorias"]; ?> kcal</strong></p>
                         <p>Prote&iacute;nas: <strong><?php echo (int) $nutricion["proteinas"]; ?> g</strong></p>
                         <p>Carbohidratos: <strong><?php echo (int) $nutricion["carbohidratos"]; ?> g</strong></p>
@@ -120,18 +152,6 @@ $nutricion = $stmtNutricion->get_result()->fetch_assoc();
                     <div class="app-actions">
                         <a href="nutricion/nutricion_view.php" class="app-link">Abrir nutrici&oacute;n</a>
                     </div>
-                </article>
-
-                <article class="app-card">
-                    <span class="app-pill">Perfil</span>
-                    <h3>Datos disponibles</h3>
-                    <?php if ($perfil): ?>
-                        <p>Peso: <strong><?php echo htmlspecialchars($perfil["peso"]); ?> kg</strong></p>
-                        <p>Estatura: <strong><?php echo htmlspecialchars($perfil["estatura"]); ?> m</strong></p>
-                    <?php else: ?>
-                        <p class="app-muted">A&uacute;n no hay datos de perfil disponibles para mostrar.</p>
-                    <?php endif; ?>
-                    <p class="app-muted">Completa tus herramientas de rutina y nutrici&oacute;n para construir un seguimiento m&aacute;s completo.</p>
                 </article>
             </div>
         </section>
